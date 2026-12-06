@@ -3,11 +3,12 @@ package main
 import (
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/kevin-kho/aoc-utilities/common"
 )
 
-func SolvePartOne(program string) int {
+func Move(program string) int {
 	waypoints := "roygbv"
 	N := len(waypoints)
 	i := 0
@@ -31,6 +32,37 @@ func SolvePartOne(program string) int {
 	}
 
 	return res
+}
+
+func SolvePartOne(program string) int {
+	return Move(program)
+}
+
+func SolvePartTwo(program string) int {
+	program = RearrangeProgram(program)
+	return Move(program)
+}
+
+func RearrangeProgram(program string) string {
+	// If waypoints is "roygbv" repeating, and we know we start with "r"
+	// We should rearrange it so it's greedily selecting the furthest waypoint
+	// So it should look like: rvbgyo
+	mp := make(map[rune]int)
+	for _, r := range program {
+		mp[r]++
+	}
+
+	var sb strings.Builder
+
+	for _, r := range "rvbgyo" {
+
+		for range mp[r] {
+			sb.WriteRune(r)
+		}
+
+	}
+
+	return sb.String()
 
 }
 
@@ -46,5 +78,8 @@ func main() {
 
 	resPartOne := SolvePartOne(program)
 	fmt.Println(resPartOne)
+
+	resPartTwo := SolvePartTwo(program)
+	fmt.Println(resPartTwo)
 
 }
